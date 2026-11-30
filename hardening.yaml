@@ -1,0 +1,32 @@
+mode: S
+user: "99:100"            # reason: match Unraid nobody:users ownership of /downloads (STANDARD 9.1); the app runs as any UID
+read_only: true
+writable:
+  - path: /downloads
+    type: volume
+    reason: "archives to extract and extracted output; must be the same path as in the *arr apps"
+  - path: /config
+    type: volume
+    reason: "optional unpackerr.conf and history file (holds the hashed UI password when a config file is writable)"
+  - path: /tmp
+    type: tmpfs
+    options: "size=16m,mode=1777"
+cap_add: []
+ports:
+  - 5656
+smoke:
+  ready:
+    http: "http://127.0.0.1:5656/"
+    expect_status: 200
+  timeout_seconds: 60
+  env:
+    TZ: Etc/UTC
+    UN_START_DELAY: 0s
+egress:
+  build:
+    - {host: github.com, reason: "git clone of the upstream tag (commit verified against APP_COMMIT)"}
+    - {host: proxy.golang.org, reason: "go module download (go.sum verified, GOFLAGS=-mod=readonly)"}
+    - {host: sum.golang.org, reason: "Go checksum database"}
+    - {host: registry.npmjs.org, reason: "frontend npm ci (package-lock integrity hashes verified)"}
+build_bases: []
+exceptions: []
