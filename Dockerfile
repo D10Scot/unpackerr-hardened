@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # renovate: datasource=github-tags depName=Unpackerr/unpackerr versioning=semver
-ARG APP_VERSION=v1.0.1
-ARG APP_COMMIT=f58fab2935e90b65c61b3722fdbad394f71ee0dc
+ARG APP_VERSION=v1.1.1
+ARG APP_COMMIT=77da14d66913943f74a25cc5a6d48f9ca5ea6651
 
 # Stage 1: fetch the pinned upstream source and fail unless the tag still resolves to APP_COMMIT.
 FROM dhi.io/golang:1.27-dev@sha256:96d806c2db501bfef331362e2e63e046978fe86702beae0024cf0b243eb03bbd AS src
