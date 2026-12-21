@@ -8,13 +8,16 @@ Hardened, rebuilt-from-source packaging of [Unpackerr/unpackerr](https://github.
 central pipeline in [D10Scot/hardened-images](https://github.com/D10Scot/hardened-images).
 Runs as `99:100` on a read-only root filesystem with all capabilities dropped.
 
+**No image has been published yet.** `ghcr.io/d10scot/unpackerr` does not exist until the first pull request merges with
+green checks, so the commands below do not work before then.
+
 ## Run
 
 ```bash
 docker run -d --name unpackerr \
   --read-only \
-  -v unpackerr-data:/downloads \
-  -v unpackerr-data:/config \
+  -v unpackerr-downloads:/downloads \
+  -v unpackerr-config:/config \
   --tmpfs /tmp:size=16m,mode=1777 \
   --cap-drop ALL \
   --security-opt no-new-privileges=true \
@@ -23,24 +26,65 @@ docker run -d --name unpackerr \
   ghcr.io/d10scot/unpackerr:latest
 ```
 
+`/downloads` must be the same path as in your Sonarr, Radarr, Lidarr or Readarr containers, so mount your download share there
+in place of the named volume.
+
 Verify before running: [docs/VERIFY.md](docs/VERIFY.md).
+
+## Compose
+
+```yaml
+services:
+  unpackerr:
+    image: ghcr.io/d10scot/unpackerr:latest
+    read_only: true
+    user: "99:100"
+    cap_drop: [ALL]
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - "/tmp:size=16m,mode=1777"
+    volumes:
+      - "unpackerr-downloads:/downloads"
+      - "unpackerr-config:/config"
+    ports:
+      - "127.0.0.1:5656:5656"
+volumes:
+  "unpackerr-downloads":
+  "unpackerr-config":
+```
 
 ## How patches arrive
 
-Renovate (shared preset `renovate/image.json`) opens pull requests for base digests, the upstream
-version and GitHub Actions after a 7-day minimum release age. Base digest and patch bumps automerge
-once the required checks are green; minor, major and Action bumps wait for review. A weekly rebuild
-and rescan covers the gaps between bumps.
+**Patch automation is inactive today.** The central Renovate run in
+[D10Scot/hardened-images](https://github.com/D10Scot/hardened-images) is in dry-run mode: it logs what it would do and opens no
+pull request here. Until that changes, base digests, the upstream version and the central workflow pin are bumped by hand.
+
+Once it is active, the shared preset (`renovate/image.json` at `v0.2.0`) opens pull requests after a 7-day minimum release age
+(Docker Hardened Image digests and security updates have no wait). Base digest and app patch bumps automerge when the required
+checks are green; app minor and major versions, security updates and Action bumps wait for review.
+
+After the first publish, a weekly rebuild and rescan cover the gaps between bumps. The rebuild picks up whatever the pinned
+digests contain; it does not move a pin.
 
 ## Differences from the upstream image
 
 - No shell, no `curl`, `jq` or `openssl` in the image. **Command hooks that need a shell** (`UN_CMDHOOK_*_SHELL=true`, or
-  any `.sh` hook script) cannot run. Hooks that exec a static binary at an absolute path on a mounted volume still can.
+  any `.sh` hook script, including `gate = true` hooks) cannot run. Hooks that exec a static binary at an absolute path on a
+  mounted volume still can.
 - Runs as `99:100` (Unraid `nobody:users`), read-only root filesystem, no capabilities.
-- The web UI and API listen on `0.0.0.0:5656` by default in upstream v1.0. If no UI password is set, upstream generates one
-  at start. Set `UN_WEBSERVER_UI_PASSWORD=filepath:/run/secrets/...`, or `UN_WEBSERVER_LISTEN_ADDR=` to disable the UI.
+- The web UI and API listen on `0.0.0.0:5656` by default. If no UI password is set, upstream generates one at start and
+  **writes it to the log**. Set `UN_WEBSERVER_UI_PASSWORD=filepath:/run/secrets/...`, or `UN_WEBSERVER_LISTEN_ADDR=` to
+  disable the UI.
 - No `HEALTHCHECK`: the app binary has no probe mode (see [docs/known-defects.md](docs/known-defects.md)).
 - With a non-Docker runtime (no `/.dockerenv`) pass `UN_CONFIG_FILE=/config/unpackerr.conf` explicitly if you want a config file.
+
+## Upgrading from upstream 1.0.x or earlier
+
+Upstream v1.1.0 removed `UN_DELETE_DELAY` and the top-level `delete_delay`. A Sonarr, Radarr, Lidarr or Readarr instance
+without its own `delete_delay` now waits 5 minutes and does not inherit a general value. Set it per instance
+(`UN_SONARR_0_DELETE_DELAY`, and so on) before upgrading. See the
+[upstream v1.1.0 release notes](https://github.com/Unpackerr/unpackerr/releases/tag/v1.1.0).
 
 ## Licence
 

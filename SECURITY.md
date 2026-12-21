@@ -7,13 +7,17 @@ Do not open a public issue. Use GitHub private vulnerability reporting:
 
 ## Supported tags
 
+No image has been published yet; the tags below apply from the first publish.
+
 | Tag | Meaning |
 | --- | --- |
 | `latest` | Newest build of the newest packaged upstream version. |
 | `<version>` | Rolling for that upstream version, rebuilt weekly. |
-| `<version>-<shortsha>` | One per commit of this repository; immutable. |
+| `<version>-<shortsha>` | One per published commit of this repository; not moved once written. |
 
-Pin by digest. Tags are conveniences. The image is rebuilt weekly (Mondays 03:00 UTC) and rescanned
+Pin by digest. Tags are conveniences. Once published, the image is rebuilt weekly (Mondays 03:00 UTC) and rescanned
 weekly (Mondays 05:00 UTC); a fixable HIGH or CRITICAL finding opens an issue labelled `cve`.
+
+A rebuild does not move a pin. Automated pin bumps are inactive: the central Renovate run is in dry-run mode.
 
 How to verify an image: see [docs/VERIFY.md](docs/VERIFY.md).
