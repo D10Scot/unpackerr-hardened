@@ -9,7 +9,7 @@
   is pinned by commit (`APP_COMMIT`; the build fails if tag `APP_VERSION` stops resolving to it). Upstream does not sign
   tags (v1.1.1 is a lightweight tag), and publishes no GitHub attestations for its release artifacts: upstream source integrity is "pinned commit"
   only, and upstream makes no SLSA claim. Frontend npm dependencies install frozen from upstream's `package-lock.json`
-  (integrity hashes) Go modules are verified against upstream's `go.sum`, which `APP_COMMIT` fixes; the checksum database is
+  (integrity hashes). Go modules are verified against upstream's `go.sum`, which `APP_COMMIT` fixes; the checksum database is
   not contacted, and a missing entry fails the build. Both are build-time trust, not SLSA claims.
 - **Why not a higher mode:** Mode S is the highest. Mode W is impossible (no DHI image of unpackerr); Mode R would
   trust unsigned upstream binaries.
