@@ -18,21 +18,25 @@ RUN git clone --depth 1 --branch "${APP_VERSION}" https://github.com/Unpackerr/u
 FROM dhi.io/node:26-dev@sha256:ccd41e196d97e7240b33b7c1cb99ffa239da64172c71170637927d558893725f AS web
 WORKDIR /src/frontend
 COPY --from=src /src/frontend/ ./
-RUN npm ci --ignore-scripts --no-audit --no-fund \
- && npm run build \
+# Only the dependency installs (npm ci, go mod download) have network access; every step that runs afterwards is offline.
+RUN npm ci --ignore-scripts --no-audit --no-fund
+RUN --network=none npm run build \
  && mkdir -p /out/licenses \
  && find node_modules -type f \( -iname 'LICENSE*' -o -iname 'LICENCE*' -o -iname 'NOTICE*' -o -iname 'COPYING*' \) > /tmp/lics \
  && while read -r f; do install -D -m 0444 "${f}" "/out/licenses/${f}"; done < /tmp/lics \
  && test -f dist/index.html
 
 # Stage 3: the static Go binary with the SPA embedded.
+# GOPROXY falls back to `direct` on any proxy error (the pipe): the proxy redirects some module zips to a shared
+# storage host that the build egress does not allow, and Go then fetches those modules from github.com. go.sum
+# verifies the content either way.
 FROM src AS build
 ARG APP_VERSION
 ARG APP_COMMIT
-ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly GOTOOLCHAIN=local GOPROXY=https://proxy.golang.org GONOSUMDB=
+ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly GOTOOLCHAIN=local GOPROXY="https://proxy.golang.org|direct" GONOSUMDB=
 COPY --from=web /src/frontend/dist/ /src/frontend/dist/
-RUN go mod download \
- && date="$(cat /commit-date)" \
+RUN go mod download
+RUN --network=none date="$(cat /commit-date)" \
  && short="$(git rev-parse --short HEAD)" \
  && go build -trimpath -tags osusergo,netgo \
     -ldflags "-s -w \
@@ -46,7 +50,7 @@ RUN go mod download \
 # Licence notices of everything linked into the binary (STANDARD 9.1): each Go module's licence files, the Go runtime's
 # BSD-3 text (the DHI toolchain image ships no GOROOT/LICENSE; its vendored golang.org/x/sys carries the same Go Authors text),
 # and (from the web stage) each npm package's licence files.
-RUN mkdir -p /out/licenses \
+RUN --network=none mkdir -p /out/licenses \
  && go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Dir}}{{end}}{{end}}' . > /tmp/mods \
  && sort -u -o /tmp/mods /tmp/mods \
  && while read -r path dir; do \

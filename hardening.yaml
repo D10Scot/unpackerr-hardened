@@ -24,9 +24,8 @@ smoke:
     UN_START_DELAY: 0s
 egress:
   build:
-    - {host: github.com, reason: "git clone of the upstream tag (commit verified against APP_COMMIT)"}
+    - {host: github.com, reason: "git clone of the upstream tag (commit verified against APP_COMMIT); Go modules the proxy cannot serve (go.sum verified)"}
     - {host: proxy.golang.org, reason: "go module download (go.sum verified, GOFLAGS=-mod=readonly)"}
-    - {host: storage.googleapis.com, reason: "proxy.golang.org redirects some module zips here (go.sum verified)"}
     - {host: registry.npmjs.org, reason: "frontend npm ci (package-lock integrity hashes verified)"}
 build_bases: []
 exceptions: []
