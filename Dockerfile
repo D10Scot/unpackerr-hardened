@@ -37,7 +37,6 @@ ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly GOTOOLCHAIN=local GOPROXY="https://proxy
 COPY --from=web /src/frontend/dist/ /src/frontend/dist/
 RUN go mod download
 RUN --network=none date="$(cat /commit-date)" \
- && git ls-remote https://github.com/Unpackerr/unpackerr HEAD \
  && short="$(git rev-parse --short HEAD)" \
  && go build -trimpath -tags osusergo,netgo \
     -ldflags "-s -w \
