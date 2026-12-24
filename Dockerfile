@@ -4,7 +4,7 @@ ARG APP_VERSION=v1.1.1
 ARG APP_COMMIT=77da14d66913943f74a25cc5a6d48f9ca5ea6651
 
 # Stage 1: fetch the pinned upstream source and fail unless the tag still resolves to APP_COMMIT.
-FROM dhi.io/golang:1.27-dev@sha256:96d806c2db501bfef331362e2e63e046978fe86702beae0024cf0b243eb03bbd AS src
+FROM dhi.io/golang:1.27-dev@sha256:fa539d1bf5063c6ca08945721ae62bc89f1d385445cc5b26e778a5fded932499 AS src
 ARG APP_VERSION
 ARG APP_COMMIT
 WORKDIR /src
@@ -15,7 +15,7 @@ RUN git clone --depth 1 --branch "${APP_VERSION}" https://github.com/Unpackerr/u
 
 # Stage 2: the embedded SPA (upstream does not commit frontend/dist). Lockfile install is frozen
 # (npm ci verifies every package-lock integrity hash); install scripts are not run.
-FROM dhi.io/node:26-dev@sha256:ccd41e196d97e7240b33b7c1cb99ffa239da64172c71170637927d558893725f AS web
+FROM dhi.io/node:26-dev@sha256:540d3fe6dac2f422c8b7b2d5e18bd802cc4f04360c1c9af5bcd48f43a911baaa AS web
 WORKDIR /src/frontend
 COPY --from=src /src/frontend/ ./
 # Only the dependency installs (npm ci, go mod download) have network access; every step that runs afterwards is offline.
