@@ -22,12 +22,15 @@ docker run -d --name unpackerr \
   --cap-drop ALL \
   --security-opt no-new-privileges=true \
   --user 99:100 \
+  --memory 1g \
   -p 127.0.0.1:5656:5656 \
   ghcr.io/d10scot/unpackerr:latest
 ```
 
 `/downloads` must be the same path as in your Sonarr, Radarr, Lidarr or Readarr containers, so mount your download share there
 in place of the named volume.
+
+The memory limit (`--memory 1g`, `mem_limit` in Compose) limits what an unusual archive can use.
 
 Verify before running: [docs/VERIFY.md](docs/VERIFY.md).
 
@@ -40,6 +43,7 @@ services:
     read_only: true
     user: "99:100"
     cap_drop: [ALL]
+    mem_limit: "1g"
     security_opt:
       - "no-new-privileges:true"
     tmpfs:
