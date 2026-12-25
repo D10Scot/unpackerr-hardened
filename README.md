@@ -1,15 +1,21 @@
 # unpackerr-hardened
 
 - **Mode:** S (source build)
-- **SLSA claim:** Designed for L3, not observed: no image has been published and verified yet.
+- **SLSA claim:** Designed for L3, not observed: the published image's signature, provenance and SBOMs verify, but claiming L3 is the repository owner's decision, not yet made.
 - **Image:** `ghcr.io/d10scot/unpackerr`
 
 Hardened, rebuilt-from-source packaging of [Unpackerr/unpackerr](https://github.com/Unpackerr/unpackerr), built by the
 central pipeline in [D10Scot/hardened-images](https://github.com/D10Scot/hardened-images).
 Runs as `99:100` on a read-only root filesystem with all capabilities dropped.
 
-**No image has been published yet.** `ghcr.io/d10scot/unpackerr` does not exist until the first pull request merges with
-green checks, so the commands below do not work before then.
+## Status
+
+The first image was published from `main` at `3dbe64c` (build run [51837964641](https://github.com/D10Scot/unpackerr-hardened/actions/runs/51837964641), amd64 and arm64):
+
+`ghcr.io/d10scot/unpackerr@sha256:09f23dfce160f6076bb2a14ce570c292f13551e07c2d55072353d457bf88ac57`
+
+It was tagged `latest`, `1.1.1` and `1.1.1-3dbe64c`. On 2026-12-25 its signature, provenance and per-platform SPDX SBOMs
+verified, and it could be pulled anonymously. A later build moves the `latest` and version tags, so pin and verify by digest.
 
 ## Run
 
@@ -67,8 +73,8 @@ The shared preset (`renovate/image.json` at `v0.3.0`) is set to open pull reques
 (Docker Hardened Image digests and security updates have no wait). Base digest and app patch bumps automerge when the required
 checks are green; app minor and major versions, security updates and Action bumps wait for review.
 
-After the first publish, a weekly rebuild and rescan cover the gaps between bumps. The rebuild picks up whatever the pinned
-digests contain; it does not move a pin.
+The workflows schedule a rebuild (Mondays 03:00 UTC) and a rescan (Mondays 05:00 UTC) each week to cover the gaps between
+bumps; neither has run on schedule yet. The rebuild picks up whatever the pinned digests contain; it does not move a pin.
 
 ## Differences from the upstream image
 
