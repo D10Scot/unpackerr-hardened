@@ -56,11 +56,10 @@ volumes:
 
 ## How patches arrive
 
-**Patch automation is inactive today.** The central Renovate run in
-[D10Scot/hardened-images](https://github.com/D10Scot/hardened-images) is in dry-run mode: it logs what it would do and opens no
-pull request here. Until that changes, base digests, the upstream version and the central workflow pin are bumped by hand.
+The central self-hosted Renovate in [D10Scot/hardened-images](https://github.com/D10Scot/hardened-images) is set to make
+real changes, but no pull request or dashboard from it has been observed here yet (2026-12-25).
 
-Once it is active, the shared preset (`renovate/image.json` at `v0.2.0`) opens pull requests after a 7-day minimum release age
+The shared preset (`renovate/image.json` at `v0.3.0`) is set to open pull requests after a 7-day minimum release age
 (Docker Hardened Image digests and security updates have no wait). Base digest and app patch bumps automerge when the required
 checks are green; app minor and major versions, security updates and Action bumps wait for review.
 
