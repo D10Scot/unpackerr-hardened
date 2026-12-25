@@ -28,4 +28,7 @@ egress:
     - {host: proxy.golang.org, reason: "go module download (go.sum verified, GOFLAGS=-mod=readonly)"}
     - {host: registry.npmjs.org, reason: "frontend npm ci (package-lock integrity hashes verified)"}
 build_bases: []
-exceptions: []
+exceptions:
+  - rule: "7-scan-CVE-2026-97044"
+    reason: "Scan exception for CVE-2026-97044 (GO-2026-7051) in golang.org/x/net v0.63.0 only; the affected package is not linked. Approved by the repository owner 2026-12-25. Remove with the first upstream release that has x/net 0.64.0 or later. See .trivyignore.yaml."
+    expires: 2027-02-08

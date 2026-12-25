@@ -1,1 +1,5 @@
-vulnerabilities: []
+vulnerabilities:
+  - id: CVE-2026-97044
+    purls: ["pkg:golang/golang.org/x/net@v0.63.0"]
+    statement: "golang.org/x/net v0.63.0 only (GO-2026-7051). The affected package, golang.org/x/net/idna, is not linked: publicsuffix is the only package of this module in the binary, on amd64 and arm64. Fixed in x/net 0.64.0, which no upstream release has yet. Approved by the repository owner 2026-12-25. Remove with the first upstream release that has x/net 0.64.0 or later."
+    expired_at: 2027-02-08

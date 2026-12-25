@@ -2,8 +2,7 @@
 
 - **Mode:** S (source build). Upstream is public MIT-licensed Go source with a committed lockfile; DHI has no unpackerr image (Mode W impossible) and upstream release artifacts are unsigned (Mode R strictly weaker).
 - **SLSA claim:** Designed for L3, not observed: no image has been published and verified yet.
-  Publishing runs only from `main`, so nothing is observable until the first pull request merges, and the scan gate currently
-  blocks that (see [known-defects.md](known-defects.md), UD-003).
+  Publishing runs only from `main`, so nothing is observable until the first pull request merges.
 - **Upstream assurance:** DHI base images are checked on every build against their SLSA Build L3
   provenance and verification summary (see the `verify-bases` job summary). The upstream project
   is pinned by commit (`APP_COMMIT`; the build fails if tag `APP_VERSION` stops resolving to it). Upstream does not sign

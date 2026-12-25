@@ -85,6 +85,12 @@ without its own `delete_delay` now waits 5 minutes and does not inherit a genera
 (`UN_SONARR_0_DELETE_DELAY`, and so on) before upgrading. See the
 [upstream v1.1.0 release notes](https://github.com/Unpackerr/unpackerr/releases/tag/v1.1.0).
 
+## Scan exception
+
+The vulnerability scan ignores one finding until 2027-02-08: CVE-2026-97044 (GO-2026-7051) in `golang.org/x/net` v0.63.0, which
+upstream v1.1.1 locks. The affected package, `idna`, is not linked into the binary. It is removed with the first upstream
+release that has x/net 0.64.0 or later. Details: [docs/known-defects.md](docs/known-defects.md).
+
 ## Licence
 
 The packaging in this repository is MIT licensed ([LICENSE](LICENSE)).
