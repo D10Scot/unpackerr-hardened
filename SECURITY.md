@@ -18,6 +18,6 @@ No image has been published yet; the tags below apply from the first publish.
 Pin by digest. Tags are conveniences. Once published, the image is rebuilt weekly (Mondays 03:00 UTC) and rescanned
 weekly (Mondays 05:00 UTC); a fixable HIGH or CRITICAL finding opens an issue labelled `cve`.
 
-A rebuild does not move a pin. Automated pin bumps are inactive: the central Renovate run is in dry-run mode.
+A rebuild does not move a pin. The central Renovate is set to make real changes, but no automated pin bump has been observed here yet.
 
 How to verify an image: see [docs/VERIFY.md](docs/VERIFY.md).
