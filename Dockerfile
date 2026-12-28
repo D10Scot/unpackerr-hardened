@@ -4,7 +4,7 @@ ARG APP_VERSION=v1.1.1
 ARG APP_COMMIT=77da14d66913943f74a25cc5a6d48f9ca5ea6651
 
 # Stage 1: fetch the pinned upstream source and fail unless the tag still resolves to APP_COMMIT.
-FROM dhi.io/golang:1.27-dev@sha256:d6297847c2090ed587eb7f43e24042501d2cd30bf2b246bd4be7abec81d1e709 AS src
+FROM dhi.io/golang:1.27-dev@sha256:066653abb779d33fe2910e0e9694c1c55b0964dc4538d075dfe31c6c73f25b9b AS src
 ARG APP_VERSION
 ARG APP_COMMIT
 WORKDIR /src
