@@ -15,7 +15,7 @@ RUN git clone --depth 1 --branch "${APP_VERSION}" https://github.com/Unpackerr/u
 
 # Stage 2: the embedded SPA (upstream does not commit frontend/dist). Lockfile install is frozen
 # (npm ci verifies every package-lock integrity hash); install scripts are not run.
-FROM dhi.io/node:26-dev@sha256:35170de8ad8e3c0871c51b3375c08f4b9bdeae18c7c146ab79bbdd983ccb8d8d AS web
+FROM dhi.io/node:26-dev@sha256:ab82fa9c4424d4371abb93bba8d0683e444c212d1be82bfc2a4302eef123dcf6 AS web
 WORKDIR /src/frontend
 COPY --from=src /src/frontend/ ./
 # Only the dependency installs (npm ci, go mod download) have network access; every step that runs afterwards is offline.
